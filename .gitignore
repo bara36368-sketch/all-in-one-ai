@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.env
+.env.*
+keys_backup.json
+!*.example
+.DS_Store
+Thumbs.db

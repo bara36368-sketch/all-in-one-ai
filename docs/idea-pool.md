@@ -1,15 +1,16 @@
 # Idea pool — 26 collected ideas
 
 The repository is a monorepo of AI agents; each idea below becomes its own
-agent under `agents/`. Module 1 (Polyglot AI Agent) is already built.
+agent under `agents/`. Six modules are built (see the modules table in the
+root README); the rest are pending.
 
 ## AI Dev Tooling
 - **7. AI-Code Scanner** — vulnerability scanner for AI-generated code, human-language findings (Veracode: 45% of AI code has >=1 vuln).
 - **11. Screen-to-Code** — whiteboard screenshot / UI mock → code & technical spec; open-weight multimodal models make it feasible.
 - **15. AI Memory Layer** — persistent cross-session memory for coding agents (opencode/Claude Code), simpler than Mem0/Letta.
-- **21. AI Code Migration** — auto dependency upgrade + framework/language migration with breaking-change handling + tests.
-- **22. AI Flaky Test Fixer** — detect + root-cause fix for flaky tests automatically.
-- **23. AI Legacy Converter** — port COBOL/PHP4/VB6 → modern with tests (enterprise banks/insurance).
+- **21. AI Code Migration (BUILT)** — auto dependency upgrade + framework/language migration with breaking-change handling + tests.
+- **22. AI Flaky Test Fixer (BUILT)** — detect + root-cause fix for flaky tests automatically.
+- **23. AI Legacy Converter (BUILT)** — port COBOL/PHP4/VB6 → modern with tests (enterprise banks/insurance).
 - **26. Polyglot AI Agent (BUILT)** — expert in Python, TypeScript, Rust, Go, SQL; review/explain/generate/port.
 
 ## AI Infra
@@ -36,8 +37,8 @@ agent under `agents/`. Module 1 (Polyglot AI Agent) is already built.
 - **19. AI Genealogy** — restore old photos + OCR old documents + family tree from conversations.
 
 ## AI Coding per-language
-- **24. Py→Rust Port** — auto-port slow Python modules to Rust with wrapper + before/after benchmark.
-- **25. Borrow Tutor** — explain Rust borrow-checker errors + alternative fixes (rustc messages are cryptic).
+- **24. Py→Rust Port (BUILT)** — auto-port slow Python modules to Rust with wrapper + before/after benchmark.
+- **25. Borrow Tutor (BUILT)** — explain Rust borrow-checker errors + alternative fixes (rustc messages are cryptic).
 
 ## Not selected (still valid, not added)
 Offered and declined this round: Video Upscaler variants, Audio variants, agent debugger, contract reviewer, health-report AI, private on-device AI, HR screening, content repurposing, regulatory monitor, vendor risk monitor, vertical AI analyst, pharmacy, after-hours receptionist, agent eval layer, podcast clipper, vertical meeting AI, insurance AI, funeral-home AI, accessibility AI, agriculture AI, data cleaner (no-code), travel agent, finance categorizer, interior design, construction takeoff, literature digest, feedback-to-roadmap, game NPC, playtesting, speaking partner, meal planner, interview coach, lecture notes, sports highlights, audiobook, pet care, free-tier coding router, CPU-only coding stack, termux coding rig, free coding benchmark, and various per-language tools.

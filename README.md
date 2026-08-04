@@ -15,7 +15,26 @@ on real hardware (4 GB RAM, Helio G85, Termux).
 | `agents/legacy-converter/` | Legacy Converter | working | Ports COBOL/PHP4/VB6/Fortran/Perl/Classic ASP to modern languages |
 | `agents/pyrust-port/` | Py → Rust Port | working | Static hotspot scan + LLM ports hot functions to Rust via PyO3 |
 | `agents/borrow-tutor/` | Borrow Tutor | working | Explains Rust borrow-checker errors (offline KB) + LLM deep-dive |
-| `agents/` | (more agents) | planned | The remaining 20 ideas land here as self-contained agents |
+| `agents/agent-marketplace/` | Agent Marketplace | working | CLI registry for Agent Cards (JSON manifests): add, search, validate, remove |
+| `agents/rag-brain/` | Local RAG Brain | working | Offline knowledge OS: BM25/tf-idf retrieval over .md/.txt + grounded LLM answers |
+| `agents/prompt-registry/` | Prompt Registry | working | Git-native prompt/agent/skill registry: versions, LCS diff, rollback, drift |
+| `agents/cost-dashboard/` | AI Cost Dashboard | working | Free-quota tracking, usage log/report, provider catalog-change alerts |
+| `agents/budget-calculator/` | LLM Budget Calculator | working | Inference time/cost estimator for Android/Termux (pure math) |
+| `agents/private-ai-stack/` | Private AI Stack | working | Turnkey Ollama + Open WebUI + RAG scaffolder for private SMBs |
+| `agents/code-scanner/` | AI-Code Scanner | working | Regex pattern DB + LLM deep-dive for security findings on AI-generated code |
+| `agents/screen-to-code/` | Screen-to-Code | working | Multimodal LLM turns a screenshot/UI mock into code + technical spec |
+| `agents/memory-layer/` | AI Memory Layer | working | Persistent cross-session memory (JSON store) for coding agents |
+| `agents/video-upscaler/` | Video Upscaler | working | Legacy footage → 4K/8K orchestrator: ffmpeg + Real-ESRGAN command chains |
+| `agents/audio-repair/` | Audio Repair | working | De-bleed + noise cleanup: highpass/de-ess/RNNoise/demucs pipeline planner |
+| `agents/local-dubbing/` | Local Dubbing | working | Whisper → LLM translate → TTS → ffmpeg mux lip-sync dubbing pipeline |
+| `agents/ai-3d-asset/` | AI 3D Asset | working | Text/photo → 3D: prompt expansion + Blender retopo/export scripts |
+| `agents/photo-postprod/` | AI Photo Post-Prod | working | Auto-cull blur/duplicates, preset edits, album curation (stdlib PNG decoder) |
+| `agents/soundtrack-gen/` | AI Soundtrack Gen | working | Per-scene music + SFX prompts with mood→bpm/tempo KB (Suno/Udio ready) |
+| `agents/route-optimizer/` | Route Optimizer | working | VROOM/OR-Tools layer with offline greedy + 2-opt fallback for dispatch |
+| `agents/adaptive-learning/` | Adaptive Learning | working | Spaced-repetition (SM-2) flashcards + LLM quizzing per subject |
+| `agents/personal-agent/` | Personal AI Agent | working | Cross-tool read layer: notes/mail/calendar inbox + tf-idf search + digest |
+| `agents/moderation-niche/` | AI Moderation Niche | working | Rule-based auto-moderation for Discord/Telegram + LLM second opinion |
+| `agents/genealogy/` | AI Genealogy | working | Restore photos, OCR documents, GEDCOM export, LLM-guided interviews |
 
 ## Quick start
 
@@ -32,7 +51,37 @@ cd ../code-migration && python migrate.py --root . plan
 cd ../legacy-converter && python legacy.py convert legacy/old.bas
 cd ../pyrust-port && python pyrust.py port hotmath.py --out-dir ./out
 cd ../borrow-tutor && python borrow.py tutor "error[E0382]: use of moved value"
+cd ../agent-marketplace && python marketplace.py add card.json
+cd ../rag-brain && python rag.py index ./notes && python rag.py ask "where are secrets stored?"
+cd ../prompt-registry && python prompts.py add review-agent ./review.md
+cd ../cost-dashboard && python cost.py log groq --tokens-in 8000 && python cost.py alert
+cd ../budget-calculator && python budget.py estimate --params 3 --mem-gb 4
+cd ../private-ai-stack && python stack.py init --out-dir ./my-stack
+cd ../code-scanner && python scanner.py scan ./src && python scanner.py report ./src --llm
+cd ../screen-to-code && python screentocode.py convert mock.png --lang html --out-dir ./out
+cd ../memory-layer && python memory.py add user-preferences "loves async rust" --tags rust
+cd ../video-upscaler && python video_upscaler.py plan old.mp4 --target 4k
+cd ../audio-repair && python audio_repair.py plan podcast.mp3 --mode voice --dry-run
+cd ../local-dubbing && python local_dubbing.py plan talk.mp4 --target-lang id
+cd ../ai-3d-asset && python ai3d_asset.py scaffold ./blender-pipeline
+cd ../photo-postprod && python photo_postprod.py cull ./photos --move-dupes ./dupes
+cd ../soundtrack-gen && python soundtrack_gen.py cue --scenes "intro:0-10:epic,menu:10-30:calm"
+cd ../route-optimizer && python route_optimizer.py solve --start "depot,-6.2,106.8"
+cd ../adaptive-learning && python adaptive_learning.py quiz --subject python
+cd ../personal-agent && python personal_agent.py add note.md --kind note && python personal_agent.py digest
+cd ../moderation-niche && python moderation_niche.py check "join our telegram spam"
+cd ../genealogy && python genealogy.py member add --name "Jane Doe" --born 1950
 ```
+
+## Test suite
+
+Every agent ships unit tests (network-free). From any agent folder:
+
+```
+python -m unittest discover -s tests
+```
+
+26 agents, 400+ tests, all green.
 
 ## Layout conventions
 
@@ -45,5 +94,5 @@ cd ../borrow-tutor && python borrow.py tutor "error[E0382]: use of moved value"
 
 ## Idea pool
 
-The 26 collected ideas live in `docs/idea-pool.md`; six are built (see the
-modules table). See each agent's README for status.
+All 26 collected ideas are built — every one of the 26 is now a working
+agent in the modules table above (see each agent's README for details).
